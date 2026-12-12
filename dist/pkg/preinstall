@@ -9,12 +9,12 @@ source "$SCRIPT_DIR/capture-service.sh"
 APP_ONLY=0
 [ ! -f "$SCRIPT_DIR/app-only" ] || APP_ONLY=1
 
-INSTALL_STATE="/private/var/run/com.deanxi.siriremote-installer"
+INSTALL_STATE="/private/var/run/com.benjaminzhang.siriremote-installer"
 BACKUP_MARKER="$INSTALL_STATE/active-backup"
 APP="/Applications/SiriRemote.app"
 DRIVER="/Library/Audio/Plug-Ins/HAL/SiriRemoteAudio.driver"
 SUPPORT="/Library/Application Support/SiriRemote"
-PLIST="/Library/LaunchDaemons/com.deanxi.siriremote.capture.plist"
+PLIST="/Library/LaunchDaemons/com.benjaminzhang.siriremote.capture.plist"
 DEBUG_DOMAIN="/Library/Preferences/com.apple.MobileBluetooth.debug"
 DEBUG_PLIST="${DEBUG_DOMAIN}.plist"
 

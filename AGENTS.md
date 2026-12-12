@@ -5,7 +5,7 @@ These rules are non-negotiable for every local macOS App build and test deployme
 1. The only App used for live testing is `/Applications/SiriRemote.app`.
 2. After compiling and packaging a user-test build, install that verified bundle at
    `/Applications/SiriRemote.app`. Never launch a project-local bundle as the live App.
-3. Preserve the existing stable `Developer ID Application: ZIAN XI (96M7FW2XLU)` identity. Verify
+3. Preserve the existing stable `Developer ID Application: Benjamin Zhang (9247PC9936)` identity. Verify
    the packaged bundle's signature before replacing the installed App.
 4. Never silently fall back to ad-hoc signing for a local development build. If the stable identity
    is unavailable or signature verification fails, stop before installation or restart and tell the

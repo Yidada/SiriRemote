@@ -118,8 +118,7 @@ final class FixedButtonHoldTests: XCTestCase {
             for time in [0.5, 1, 10, 600] {
                 for repeatFlag in [false, true] {
                     XCTAssertTrue(media.shouldSuppress(
-                        button, isDown: true, isRepeat: repeatFlag, volumeButton: nil,
-                        handleVoiceChord: { _ in false },
+                        button, isDown: true, isRepeat: repeatFlag,
                         isDuplicateRemotePress: { state.suppressesNativeMedia(button, at: time) }
                     ))
                 }
@@ -128,12 +127,10 @@ final class FixedButtonHoldTests: XCTestCase {
             XCTAssertTrue(state.suppressesNativeMedia(button, at: 601.29))
             XCTAssertFalse(state.suppressesNativeMedia(button, at: 602))
             XCTAssertTrue(media.shouldSuppress(
-                button, isDown: false, isRepeat: false, volumeButton: nil,
-                handleVoiceChord: { _ in false }, isDuplicateRemotePress: { false }
+                button, isDown: false, isRepeat: false, isDuplicateRemotePress: { false }
             ))
             XCTAssertFalse(media.shouldSuppress(
-                button, isDown: true, isRepeat: false, volumeButton: nil,
-                handleVoiceChord: { _ in false },
+                button, isDown: true, isRepeat: false,
                 isDuplicateRemotePress: { state.suppressesNativeMedia(button, at: 602) }
             ))
         }

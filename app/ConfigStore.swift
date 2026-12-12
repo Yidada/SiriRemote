@@ -128,7 +128,6 @@ enum ConfigStore {
     static let defaultTemplate = """
     {
       "settings": {
-        "voiceTarget": "doubao",
         "touchEnabled": true,
         "cursorSpeed": 0.6,
         "cursorDeadzone": 0.006,

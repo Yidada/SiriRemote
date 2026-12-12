@@ -44,8 +44,8 @@ int main(void)
 
     xpc_object_t forged = xpc_dictionary_create(NULL, NULL, 0);
     xpc_dictionary_set_uint64(forged, "pid", getpid());
-    xpc_dictionary_set_string(forged, "identifier", "com.deanxi.siriremote");
-    xpc_dictionary_set_string(forged, "team", "96M7FW2XLU");
+    xpc_dictionary_set_string(forged, "identifier", "com.benjaminzhang.siriremote");
+    xpc_dictionary_set_string(forged, "team", "9247PC9936");
     assert(!srm_message_is_authorized(forged, SRM_APP_REQUIREMENT));
     xpc_release(forged);
     puts("audio ownership, revocation, generation and forged-identity tests: PASS");

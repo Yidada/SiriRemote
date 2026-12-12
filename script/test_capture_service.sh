@@ -14,7 +14,7 @@ source_text="${source_text//\/usr\/bin\/pgrep/fake_pgrep}"
 source_text="${source_text//\/usr\/bin\/perl/fake_pause}"
 source_text="${source_text//\/bin\/rm/fake_rm}"
 source_text="${source_text//\"\$SR_CAPTURE_BINARY\"/fake_app}"
-source_text="${source_text//\/private\/var\/run\/com.deanxi.siriremote\/capture-service-ready/\$MOCK_READY_PATH}"
+source_text="${source_text//\/private\/var\/run\/com.benjaminzhang.siriremote\/capture-service-ready/\$MOCK_READY_PATH}"
 eval "$source_text"
 SR_CAPTURE_PLIST="$WORK/bundled.plist"
 SR_CAPTURE_LEGACY_PLIST="$WORK/legacy.plist"
@@ -137,7 +137,7 @@ mkdir -p "$SR_CAPTURE_APP/Contents/MacOS"
 touch "$SR_CAPTURE_BINARY"
 signature_valid=true
 component_mode=755
-signature_authority='Developer ID Application: ZIAN XI (96M7FW2XLU)'
+signature_authority='Developer ID Application: Benjamin Zhang (9247PC9936)'
 fake_stat() {
     case "$2" in
         %u) echo 0 ;;
@@ -158,7 +158,7 @@ signature_valid=false
 signature_valid=true
 signature_authority='untrusted'
 ! exercise_signature_verifier
-signature_authority='Developer ID Application: ZIAN XI (96M7FW2XLU)'
+signature_authority='Developer ID Application: Benjamin Zhang (9247PC9936)'
 component_mode=777
 ! exercise_signature_verifier
 

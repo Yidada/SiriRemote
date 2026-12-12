@@ -27,8 +27,6 @@ final class RemoteInputHandler {
     var onPhysicalButtonStateReset: (() -> Void)?
     var onSiriButtonEdge: ((_ pressed: Bool) -> Void)?
     var onSiriButtonCancelled: (() -> Void)?
-    /// True consumes a remote volume press as a voice-mode chord, without changing system volume.
-    var onVoiceVolumeButton: ((VoiceVolumeButton) -> Bool)?
 
     private var initialPressSuppressionDeadline: [String: UInt64] = [:]
     private var suppressedInitialButtons: [String: Set<String>] = [:]
@@ -271,14 +269,6 @@ final class RemoteInputHandler {
         case .ringRight where appSwitcher.isActive:
             _ = appSwitcher.moveNext()
         default:
-            if button == .volumeUp || button == .volumeDown,
-               onVoiceVolumeButton?(button == .volumeUp ? .up : .down) == true {
-                // A chord can also take over an already-held volume button. End that OS hold,
-                // and do not resume its repeats if Siri is released before the volume button.
-                heldOutput.end(button)
-                fixedButtons.consumeUntilRelease(button)
-                return
-            }
             let posted = repeating ? heldOutput.repeatDown(button) : heldOutput.begin(button)
             if !posted {
                 heldOutput.end(button)

@@ -14,6 +14,8 @@ public enum ConfigError: Error, LocalizedError, Equatable {
 
 public enum ConfigLoader {
     private static let topLevelKeys: Set<String> = ["settings"]
+    /// `voiceTarget` is a retired key from builds that offered Typeless. It is still accepted so an
+    /// existing config keeps loading, but its value is ignored: WeType is the only voice tool.
     private static let settingKeys: Set<String> = [
         "voiceTarget", "touchEnabled", "cursorSpeed", "cursorDeadzone",
         "accelMin", "accelMax", "accelLowSpeed", "accelHighSpeed", "accelCurve",

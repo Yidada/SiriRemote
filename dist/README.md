@@ -22,14 +22,14 @@ The setup package installs only:
 
 - `/Applications/SiriRemote.app`
   - `Contents/Library/LaunchServices/SiriRemoteCapture`
-  - `Contents/Library/LaunchDaemons/com.deanxi.siriremote.capture.plist`
+  - `Contents/Library/LaunchDaemons/com.benjaminzhang.siriremote.capture.plist`
 - `/Library/Audio/Plug-Ins/HAL/SiriRemoteAudio.driver`
 - `/Library/Application Support/SiriRemote/`
 
 The App's fixed installer entry points register its bundled daemon using `SMAppService` in the
 logged-in console user's session, after the installer verifies the App signature and root ownership.
 System approval still controls whether the daemon may run as root. Upgrades stop and remove the old
-standalone `/Library/LaunchDaemons/com.deanxi.siriremote.capture.plist` and support-directory
+standalone `/Library/LaunchDaemons/com.benjaminzhang.siriremote.capture.plist` and support-directory
 Capture executable. The service label and authenticated IPC requirements remain unchanged.
 Pending/disabled background authorization is not treated as a running service and is not overridden.
 No system-wide background-item reset is performed; macOS may retain obsolete legacy UI records
@@ -57,7 +57,7 @@ one UI process is running with the console user's UID and the kernel-reported ex
 `/Applications/SiriRemote.app/Contents/MacOS/SiriRemote`.
 
 Upgrade rollback data is stored in a random, root-owned `0700` directory below
-`/private/var/run/com.deanxi.siriremote-installer/`. Before a rollback is activated, the installer
+`/private/var/run/com.benjaminzhang.siriremote-installer/`. Before a rollback is activated, the installer
 revalidates the App, HAL, Capture service and router signatures, checks the LaunchDaemon's fixed
 label and executable path, and rejects writable or symlinked privileged components.
 

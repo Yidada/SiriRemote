@@ -4,9 +4,9 @@
 #include <Security/Security.h>
 #include <xpc/xpc.h>
 
-#define SRM_CAPTURE_SERVICE "com.deanxi.siriremote.capture"
-#define SRM_APP_REQUIREMENT CFSTR("anchor apple generic and identifier \"com.deanxi.siriremote\" and certificate leaf[subject.OU] = \"96M7FW2XLU\"")
-#define SRM_HELPER_REQUIREMENT CFSTR("anchor apple generic and identifier \"SiriRemoteCapture\" and certificate leaf[subject.OU] = \"96M7FW2XLU\"")
+#define SRM_CAPTURE_SERVICE "com.benjaminzhang.siriremote.capture"
+#define SRM_APP_REQUIREMENT CFSTR("anchor apple generic and identifier \"com.benjaminzhang.siriremote\" and certificate leaf[subject.OU] = \"9247PC9936\"")
+#define SRM_HELPER_REQUIREMENT CFSTR("anchor apple generic and identifier \"SiriRemoteCapture\" and certificate leaf[subject.OU] = \"9247PC9936\"")
 
 // Security derives the guest from the kernel-supplied audit token of this actual XPC message.
 // No path, PID, UID, command or claimed signature from the request is trusted.

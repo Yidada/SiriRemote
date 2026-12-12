@@ -12,7 +12,7 @@ CAPTURE_APP="SiriRemoteMicCaptureTest.app"
 MACOS_MIN="${SIRIREMOTE_MACOS_MIN:-13.0}"
 DRIVER_VERSION="${SIRIREMOTE_VERSION:-0.3.2}"
 BUILD_NUMBER="${SIRIREMOTE_BUILD_NUMBER:-26}"
-DRIVER_SIGN_IDENTITY="${SIRIREMOTE_SIGN_IDENTITY:-Developer ID Application: ZIAN XI (96M7FW2XLU)}"
+DRIVER_SIGN_IDENTITY="${SIRIREMOTE_SIGN_IDENTITY:-Developer ID Application: Benjamin Zhang (9247PC9936)}"
 # Optional stable signing identity for the capture-test app (keeps its microphone TCC grant across
 # rebuilds). Set SRM_CAPTURE_SIGN_IDENTITY to your own "Apple Development: …" identity; unset → ad-hoc.
 CAPTURE_SIGN_IDENTITY="${SRM_CAPTURE_SIGN_IDENTITY:-}"

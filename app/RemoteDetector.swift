@@ -10,7 +10,7 @@ import IOKit
 import IOKit.hid
 import os
 
-private let runtimeLogger = Logger(subsystem: "com.deanxi.siriremote", category: "runtime")
+private let runtimeLogger = Logger(subsystem: "com.benjaminzhang.siriremote", category: "runtime")
 
 /// Record diagnostics through the unified logging system without synchronous file IO.
 func rmDebug(_ msg: String) {

@@ -4,8 +4,8 @@
 
 ```text
 Display name:  Siri Remote Mic
-Bundle ID:     com.deanxi.siriremote.audio.driver
-Device UID:    com.deanxi.siriremote.audio.device.v1
+Bundle ID:     com.benjaminzhang.siriremote.audio.driver
+Device UID:    com.benjaminzhang.siriremote.audio.device.v1
 Format:        48 kHz, Float32, 2-channel interleaved input
 Transport:     USB
 Shared memory: /SiriRemoteAudio_v2 (root:_coreaudiod, 0660)

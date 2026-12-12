@@ -5,15 +5,15 @@ set -Eeuo pipefail
 
 umask 077
 
-INSTALL_STATE="/private/var/run/com.deanxi.siriremote-installer"
+INSTALL_STATE="/private/var/run/com.benjaminzhang.siriremote-installer"
 BACKUP_MARKER="$INSTALL_STATE/active-backup"
 BACKUP=""
 APP="/Applications/SiriRemote.app"
 DRIVER="/Library/Audio/Plug-Ins/HAL/SiriRemoteAudio.driver"
 SUPPORT="/Library/Application Support/SiriRemote"
-PLIST="/Library/LaunchDaemons/com.deanxi.siriremote.capture.plist"
+PLIST="/Library/LaunchDaemons/com.benjaminzhang.siriremote.capture.plist"
 LOG_DIR="/Library/Logs/SiriRemote"
-RUNTIME_DIR="/private/var/run/com.deanxi.siriremote"
+RUNTIME_DIR="/private/var/run/com.benjaminzhang.siriremote"
 WATCH_THRESHOLD=85
 WATCH_STREAK=3
 WATCH_WARMUP_SECONDS=3
@@ -28,8 +28,8 @@ CAPTURE="$APP/Contents/Library/LaunchServices/SiriRemoteCapture"
 LEGACY_CAPTURE="$SUPPORT/SiriRemoteCapture"
 ROUTER="$SUPPORT/SiriRemoteAudioRouter"
 LEGAL="$SUPPORT/Legal"
-EXPECTED_TEAM="96M7FW2XLU"
-EXPECTED_AUTHORITY="Developer ID Application: ZIAN XI (96M7FW2XLU)"
+EXPECTED_TEAM="9247PC9936"
+EXPECTED_AUTHORITY="Developer ID Application: Benjamin Zhang (9247PC9936)"
 
 load_backup_state() {
     [ ! -L "$INSTALL_STATE" ] && [ -d "$INSTALL_STATE" ] \
@@ -48,7 +48,7 @@ load_backup_state() {
 
     candidate="$(/bin/cat "$BACKUP_MARKER")"
     /usr/bin/printf '%s\n' "$candidate" \
-        | /usr/bin/grep -Eq '^/private/var/run/com[.]deanxi[.]siriremote-installer/backup[.][A-Za-z0-9]{6,}$' || {
+        | /usr/bin/grep -Eq '^/private/var/run/com[.]benjaminzhang[.]siriremote-installer/backup[.][A-Za-z0-9]{6,}$' || {
             echo "SiriRemote backup marker contains an invalid path" >&2
             return 1
         }
@@ -127,7 +127,7 @@ verify_launchdaemon() {
     verify_secure_root_item "$PLIST" file || return 1
     /usr/bin/plutil -lint "$PLIST" >/dev/null || return 1
     [ "$(/usr/libexec/PlistBuddy -c 'Print :Label' "$PLIST" 2>/dev/null)" \
-        = com.deanxi.siriremote.capture ] || return 1
+        = com.benjaminzhang.siriremote.capture ] || return 1
     [ "$(/usr/libexec/PlistBuddy -c 'Print :ProgramArguments:0' "$PLIST" 2>/dev/null)" \
         = "$LEGACY_CAPTURE" ] || return 1
     [ "$(/usr/bin/plutil -extract ProgramArguments raw -o - "$PLIST" 2>/dev/null)" = 1 ] \
@@ -153,14 +153,14 @@ verify_launchdaemon() {
 validate_restored_components() {
     if [ -f "$BACKUP/had-app" ]; then
         verify_secure_root_item "$APP" directory \
-            && verify_expected_signature "$APP" com.deanxi.siriremote || return 1
+            && verify_expected_signature "$APP" com.benjaminzhang.siriremote || return 1
         if [ -f "$SR_CAPTURE_PLIST" ]; then
             verify_expected_signature "$CAPTURE" SiriRemoteCapture || return 1
         fi
     fi
     if [ -f "$BACKUP/had-driver" ]; then
         verify_secure_root_item "$DRIVER" directory \
-            && verify_expected_signature "$DRIVER" com.deanxi.siriremote.audio.driver || return 1
+            && verify_expected_signature "$DRIVER" com.benjaminzhang.siriremote.audio.driver || return 1
     fi
     if [ -f "$BACKUP/had-support" ]; then
         verify_secure_root_item "$SUPPORT" directory \
@@ -314,16 +314,16 @@ fi
 /bin/chmod 700 "$RUNTIME_DIR"
 /bin/chmod 755 "$ROUTER"
 
-verify_expected_signature "$APP" com.deanxi.siriremote
-verify_expected_signature "$DRIVER" com.deanxi.siriremote.audio.driver
+verify_expected_signature "$APP" com.benjaminzhang.siriremote
+verify_expected_signature "$DRIVER" com.benjaminzhang.siriremote.audio.driver
 verify_expected_signature "$CAPTURE" SiriRemoteCapture
 verify_expected_signature "$ROUTER" SiriRemoteAudioRouter
 [ "$APP_ONLY" -eq 1 ] || verify_expected_signature "$WATCHDOG" SiriRemoteCoreAudioWatchdog
 verify_expected_signature "$PROCESS_VERIFIER" SiriRemoteProcessVerifier
 [ "$(/usr/libexec/PlistBuddy -c 'Print :BundleProgram' "$SR_CAPTURE_PLIST")" \
     = Contents/Library/LaunchServices/SiriRemoteCapture ]
-[ "$(/usr/bin/plutil -extract MachServices raw -o - "$SR_CAPTURE_PLIST")" = com.deanxi.siriremote.capture ]
-[ "$(/usr/libexec/PlistBuddy -c 'Print :MachServices:com.deanxi.siriremote.capture' "$SR_CAPTURE_PLIST")" = true ]
+[ "$(/usr/bin/plutil -extract MachServices raw -o - "$SR_CAPTURE_PLIST")" = com.benjaminzhang.siriremote.capture ]
+[ "$(/usr/libexec/PlistBuddy -c 'Print :MachServices:com.benjaminzhang.siriremote.capture' "$SR_CAPTURE_PLIST")" = true ]
 
 if [ "$APP_ONLY" -eq 0 ]; then
 restart_coreaudio

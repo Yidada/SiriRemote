@@ -2,8 +2,8 @@
 # Sourced by the authorized installers. All service targets are fixed, never supplied by a client.
 SR_CAPTURE_APP=/Applications/SiriRemote.app
 SR_CAPTURE_BINARY="$SR_CAPTURE_APP/Contents/MacOS/SiriRemote"
-SR_CAPTURE_PLIST="$SR_CAPTURE_APP/Contents/Library/LaunchDaemons/com.deanxi.siriremote.capture.plist"
-SR_CAPTURE_LEGACY_PLIST=/Library/LaunchDaemons/com.deanxi.siriremote.capture.plist
+SR_CAPTURE_PLIST="$SR_CAPTURE_APP/Contents/Library/LaunchDaemons/com.benjaminzhang.siriremote.capture.plist"
+SR_CAPTURE_LEGACY_PLIST=/Library/LaunchDaemons/com.benjaminzhang.siriremote.capture.plist
 SR_CAPTURE_LEGACY_BINARY="/Library/Application Support/SiriRemote/SiriRemoteCapture"
 
 capture_verify_app() {
@@ -17,12 +17,12 @@ capture_verify_app() {
         [ $((8#$mode & 0022)) -eq 0 ] || return 1
     done
     /usr/bin/codesign --verify --deep --strict \
-        -R='anchor apple generic and identifier "com.deanxi.siriremote" and certificate leaf[subject.OU] = "96M7FW2XLU"' \
+        -R='anchor apple generic and identifier "com.benjaminzhang.siriremote" and certificate leaf[subject.OU] = "9247PC9936"' \
         "$SR_CAPTURE_APP" || return 1
     # codesign writes metadata in multiple chunks. A grep -q pipe closes early and can give the
     # producer SIGPIPE (141) under pipefail, falsely rejecting a valid signed App during install.
     details="$(/usr/bin/codesign -d --verbose=4 "$SR_CAPTURE_APP" 2>&1)" || return 1
-    /usr/bin/grep -Fxq 'Authority=Developer ID Application: ZIAN XI (96M7FW2XLU)' <<< "$details"
+    /usr/bin/grep -Fxq 'Authority=Developer ID Application: Benjamin Zhang (9247PC9936)' <<< "$details"
 }
 
 capture_command() {
@@ -88,7 +88,7 @@ capture_start() {
         *) echo "Unexpected Capture registration result" >&2; return 1 ;;
     esac
     for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24; do
-        [ ! -f /private/var/run/com.deanxi.siriremote/capture-service-ready ] || return 0
+        [ ! -f /private/var/run/com.benjaminzhang.siriremote/capture-service-ready ] || return 0
         /usr/bin/perl -e 'select(undef, undef, undef, 0.5)'
     done
     echo "SiriRemote Capture service did not become ready" >&2

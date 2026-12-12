@@ -1,7 +1,7 @@
 import ApplicationServices
 import Foundation
 
-/// Platform adapter for Doubao's Right Command and Typeless's mode chords. Ownership and timing live in
+/// Platform adapter for WeType's held Right Option. Ownership lives in
 /// VoiceKeyLatch and VoiceShortcutController; this adapter only constructs and posts one edge.
 enum VoiceKeyEmitter {
     private static let syntheticMarker: Int64 = 0x53524D46 // SRMF

@@ -1,5 +1,15 @@
 # 更新记录
 
+## 未发布 — Yidada fork
+
+- 语音工具从豆包输入法切换到微信输入法（WeType）：输入源改为 `com.tencent.inputmethod.wetype.pinyin`，发送的按键从右 Command 改为微信输入法「按住说话」的默认快捷键 **右 Option（⌥，keycode 61 + `maskAlternate`）**。设置页、权限自检、本地化与文档同步更新。
+- 旧配置中的 `voiceTarget` / `doubaoInputSourceID` 字段仍可加载但会被忽略，App 下次保存配置时自动移除。
+- 移除 Typeless 支持：删除 Typeless 语音模式、“语音”页的工具选择器、菜单栏“语音输入”状态行、Siri 双击切换工具，以及 Siri + 音量加 / 减的翻译和提问组合。微信输入法是唯一的语音工具。
+- Siri 短按（不足 300 ms）在松开时立即发送 Return，不再等待 300 ms 双击窗口。
+- 按住 Siri 时音量键始终调节系统音量，不再被语音组合接管。
+- 旧配置中的 `voiceTarget` 字段仍可加载但会被忽略，App 下次保存配置时自动移除。
+- 签名身份改为 `Developer ID Application: Benjamin Zhang (9247PC9936)`，Capture 服务的 XPC 校验同步使用新 Team ID。
+
 ## 0.3.2 — 2026-10-04
 
 - Capture 移入签名 App，通过 SMAppService 注册为 SiriRemote 自带的后台服务；升级移除旧的独立 LaunchDaemon，完整卸载先注销服务。保留原有 IPC 身份、语音链路与独立的开机启动开关。

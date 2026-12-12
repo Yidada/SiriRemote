@@ -6,8 +6,8 @@ ROOT="$PWD"
 VERSION="${1:-0.3.2}"
 BUILD_NUMBER="${SIRIREMOTE_BUILD_NUMBER:-26}"
 APP_STAGE="$ROOT/dist/build/staging/SiriRemote.app"
-RELEASE_SIGN_IDENTITY="Developer ID Application: ZIAN XI (96M7FW2XLU)"
-INSTALLER_SIGN_IDENTITY="Developer ID Installer: ZIAN XI (96M7FW2XLU)"
+RELEASE_SIGN_IDENTITY="Developer ID Application: Benjamin Zhang (9247PC9936)"
+INSTALLER_SIGN_IDENTITY="Developer ID Installer: Benjamin Zhang (9247PC9936)"
 
 [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]] || {
     echo "usage: dist/build-release.sh [numeric-version]" >&2

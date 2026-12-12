@@ -20,7 +20,6 @@ final class SettingsModel: ObservableObject {
     }
 
     var touchEnabled: Bool { config.settings.touchEnabled }
-    var voiceTarget: VoiceTarget { config.settings.voiceTarget }
     var circularScrollEnabled: Bool { config.settings.circularScroll.enabled }
     var cursorSpeed: Double { config.settings.cursorSpeed }
     var scrollSpeed: Double { config.settings.circularScroll.pixelsPerRadian }
@@ -78,26 +77,10 @@ final class SettingsModel: ObservableObject {
         commit(config.withSettingsUpdated(change))
     }
 
-    /// Uses the same persistent setting as the picker. No window activation, input-source
-    /// selection or third-party app launching is needed just to choose the next voice target.
-    func switchVoiceTarget() -> String? {
-        refreshStatus()
-        let current = voiceTarget
-        guard current.canSwitchToAlternate(
-            doubaoEnabled: readiness.doubaoInputSourceEnabled,
-            typelessRunning: readiness.typelessStatus == .running
-        ) else {
-            return current.alternate == .doubao
-                ? L("Enable Doubao Input Method first") : L("Start Typeless first")
-        }
-        if commit(config.withSettingsUpdated({ $0.voiceTarget = current.alternate })) { return nil }
-        return configSaveError ?? L("Unknown Error")
-    }
-
     func resetDefaults() {
         do {
             let defaults = try ConfigStore.loadAndValidate(ConfigStore.defaultTemplate)
-            commit(defaults.withSettingsUpdated { $0.voiceTarget = config.settings.voiceTarget })
+            commit(defaults)
         } catch {
             configSaveError = error.localizedDescription
         }

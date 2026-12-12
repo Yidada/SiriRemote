@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 SDK_PATH="$(xcrun --show-sdk-path --sdk macosx)"
 MACOS_MIN="${SIRIREMOTE_MACOS_MIN:-13.0}"
-SIGN_IDENTITY="${SIRIREMOTE_SIGN_IDENTITY:-Developer ID Application: ZIAN XI (96M7FW2XLU)}"
+SIGN_IDENTITY="${SIRIREMOTE_SIGN_IDENTITY:-Developer ID Application: Benjamin Zhang (9247PC9936)}"
 CODE_SIGN_TIMESTAMP="${SIRIREMOTE_CODESIGN_TIMESTAMP:-none}"
 CAPTURE_TEST_DIR="$(mktemp -d "${TMPDIR:-/tmp}/siriremote-capture-test.XXXXXX")"
 trap '/bin/rm -rf "$CAPTURE_TEST_DIR"' EXIT

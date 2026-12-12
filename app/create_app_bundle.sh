@@ -6,7 +6,7 @@ APP_BUNDLE="${SIRIREMOTE_APP_BUNDLE_PATH:-SiriRemote.app}"
 BINARY_PATH="${SIRIREMOTE_BINARY_PATH:-SiriRemote}"
 APP_VERSION="${SIRIREMOTE_VERSION:-0.3.2}"
 BUILD_NUMBER="${SIRIREMOTE_BUILD_NUMBER:-26}"
-SIGN_IDENTITY="${SIRIREMOTE_SIGN_IDENTITY:-Developer ID Application: ZIAN XI (96M7FW2XLU)}"
+SIGN_IDENTITY="${SIRIREMOTE_SIGN_IDENTITY:-Developer ID Application: Benjamin Zhang (9247PC9936)}"
 CODE_SIGN_TIMESTAMP="${SIRIREMOTE_CODESIGN_TIMESTAMP:-none}"
 
 case "$CODE_SIGN_TIMESTAMP" in
@@ -41,7 +41,7 @@ security find-identity -v -p codesigning | grep -Fq "\"$SIGN_IDENTITY\"" || {
     "$APP_BUNDLE/Contents/Library/LaunchDaemons"
 /bin/cp ../mic/captured/SiriRemoteCapture \
     "$APP_BUNDLE/Contents/Library/LaunchServices/SiriRemoteCapture"
-/bin/cp ../mic/captured/com.deanxi.siriremote.capture.plist \
+/bin/cp ../mic/captured/com.benjaminzhang.siriremote.capture.plist \
     "$APP_BUNDLE/Contents/Library/LaunchDaemons/"
 # Sign nested code first, with the unchanged IPC identity and Hardened Runtime.
 /usr/bin/codesign --force --options runtime "${CODE_SIGN_TIMESTAMP_ARGS[@]}" \
@@ -88,7 +88,7 @@ codesign --verify --deep --strict --verbose=2 "$APP_BUNDLE"
 
 ACTUAL_ID="$(codesign -d --verbose=4 "$APP_BUNDLE" 2>&1 \
     | /usr/bin/awk -F= '/^Identifier=/{print $2}')"
-[ "$ACTUAL_ID" = "com.deanxi.siriremote" ] || {
+[ "$ACTUAL_ID" = "com.benjaminzhang.siriremote" ] || {
     echo "unexpected signed bundle identifier: $ACTUAL_ID" >&2
     exit 1
 }

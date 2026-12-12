@@ -1,24 +1,24 @@
 # SiriRemote
 
-[![CI](https://github.com/deanxizian/SiriRemote/actions/workflows/ci.yml/badge.svg)](https://github.com/deanxizian/SiriRemote/actions/workflows/ci.yml)
+[![CI](https://github.com/Yidada/SiriRemote/actions/workflows/ci.yml/badge.svg)](https://github.com/Yidada/SiriRemote/actions/workflows/ci.yml)
 
-[下载最新版本](https://github.com/deanxizian/SiriRemote/releases/latest) · [更新记录](CHANGELOG.md)
+[下载最新版本](https://github.com/Yidada/SiriRemote/releases/latest) · [更新记录](CHANGELOG.md)
 
 SiriRemote 是一款面向 **Apple TV Siri Remote 第三代（A2854）** 的 macOS 菜单栏应用，
-提供 Mac 触控、固定按键控制，以及遥控器实体麦克风到豆包输入法或 Typeless 的语音输入。
+提供 Mac 触控、固定按键控制，以及遥控器实体麦克风到微信输入法的语音输入。
 
-> 从 0.2.x 升级：请将豆包的长按语音快捷键改为 **右 Command**。0.3.0 起的 Typeless 模式使用 Fn，避免同时触发两个工具。
+> 从 0.2.x 升级：请将微信输入法的「按住说话」快捷键设为 **右 Option（⌥）**。
 
-这是非官方社区项目，与 Apple 或字节跳动无隶属关系。触控和遥控器语音依赖未公开的
+这是非官方社区项目，与 Apple 或腾讯无隶属关系。触控和遥控器语音依赖未公开的
 macOS/蓝牙接口，升级系统前请保留可用安装包和卸载包。
 
 ## 功能概览
 
 - 触摸板指针、轻触左键、双指手势和独立开关的外圈圆周滚动。
 - 固定的方向键、媒体键、锁屏、连续删除和 App 切换操作。
-- Siri 键支持单击 Return、双击切换豆包 / Typeless、按住说话。
-- A2854 实体麦克风通过 `Siri Remote Mic` 输入豆包或 Typeless。
-- 断连、睡眠、权限撤销或退出时自动释放鼠标键、Command（包括语音使用的右 Command）、Fn 和延迟动作。
+- Siri 键支持单击 Return、按住说话。
+- A2854 实体麦克风通过 `Siri Remote Mic` 输入微信输入法。
+- 断连、睡眠、权限撤销或退出时自动释放鼠标键、Command、Option（包括语音使用的右 Option）、Fn 和延迟动作。
 - 关闭主窗口后隐藏 Dock 图标，仅在菜单栏后台运行。
 
 SiriRemote 只接受 Apple VID `0x004C`、PID `0x0315`。当前版本只接管一只 A2854；
@@ -33,7 +33,7 @@ SiriRemote 只接受 Apple VID `0x004C`、PID `0x0315`。当前版本只接管�
 | 遥控器 | Apple TV Siri Remote 第三代 A2854（USB-C） |
 | 蓝牙 | 遥控器已在 macOS 蓝牙设置中配对并连接 |
 | 权限 | SiriRemote 的“辅助功能”权限 |
-| 语音输入 | 已启用的豆包输入法，或已运行的 Typeless（二选一） |
+| 语音输入 | 已启用的微信输入法 |
 | 蓝牙语音采集 | Apple PacketLogger，位于 `/Applications/PacketLogger.app` |
 | 安装 | 管理员权限，用于安装 Capture 服务和 CoreAudio HAL 驱动 |
 
@@ -60,7 +60,7 @@ SiriRemote 只接受 Apple VID `0x004C`、PID `0x0315`。当前版本只接管�
 
 ### 3. 安装 SiriRemote
 
-从项目的 [GitHub Releases](https://github.com/deanxizian/SiriRemote/releases) 下载同一版本的
+从项目的 [GitHub Releases](https://github.com/Yidada/SiriRemote/releases) 下载同一版本的
 三个文件：
 
 ```text
@@ -76,7 +76,7 @@ shasum -a 256 -c SiriRemote-0.3.2-SHA256SUMS.txt
 ```
 
 两个 PKG 均显示 `OK` 后再安装 Full Setup。PKG 使用
-`Developer ID Installer: ZIAN XI (96M7FW2XLU)` 签名；包内 App、Capture 服务、音频路由器
+`Developer ID Installer: Benjamin Zhang (9247PC9936)` 签名；包内 App、Capture 服务、音频路由器
 和 HAL 驱动使用同一团队的 `Developer ID Application` 身份签名。当前发行包尚未完成 Apple
 公证；若 macOS 阻止打开，请在尝试打开后进入“系统设置 → 隐私与安全”，在“安全性”中
 选择“仍要打开”并完成管理员验证。不要关闭 Gatekeeper，也不要清除文件隔离属性。
@@ -90,7 +90,7 @@ shasum -a 256 -c SiriRemote-0.3.2-SHA256SUMS.txt
 /Applications/SiriRemote.app
 /Library/Audio/Plug-Ins/HAL/SiriRemoteAudio.driver
 /Library/Application Support/SiriRemote/
-/Library/LaunchDaemons/com.deanxi.siriremote.capture.plist
+/Library/LaunchDaemons/com.benjaminzhang.siriremote.capture.plist
 ```
 
 关闭主窗口后应用仍在菜单栏运行；从菜单栏重新打开，或用 Command-Q 完全退出。
@@ -100,46 +100,15 @@ shasum -a 256 -c SiriRemote-0.3.2-SHA256SUMS.txt
 在 SiriRemote 的“权限”页点击未授权的“辅助功能”状态行并完成授权。应用会自动恢复输入；
 若 macOS 仍保留旧 HID 授权状态，应用会安全释放输入并自动重启一次。
 
-### 5. 选择语音工具
+### 5. 配置微信输入法
 
-在 SiriRemote 的“语音”页选择 **豆包输入法** 或 **Typeless**。原有配置默认保持豆包。
-
-#### 豆包输入法
-
-1. 在“系统设置 → 键盘 → 输入法”中安装并启用豆包输入法。
-2. 在豆包设置中，将 **长按模式** 快捷键改为 **右 Command（⌘）**，麦克风选择 **Siri Remote Mic**。
+1. 在“系统设置 → 键盘 → 输入法”中安装并启用微信输入法。
+2. 在微信输入法设置的「语音」中把 **按住说话** 快捷键设为 **右 Option（⌥）**，麦克风选择 **Siri Remote Mic**。
 3. 在任意可编辑文本框中测试遥控器 Siri 键。
 
-SiriRemote 不会修改 macOS 默认输入设备。开始语音时，如果当前不是豆包输入法，应用只会
-切换一次到豆包，等待前台文字输入上下文生效后再保持右 Command；语音结束后保持豆包，不切回原输入法。
-右 Option（⌥）可保留给豆包免按模式，SiriRemote 不发送它。豆包长按模式不要继续绑定 Fn。
-
-#### Typeless
-
-1. 安装并运行 [Typeless](https://www.typeless.com/)，完成它自己的麦克风和辅助功能授权。
-2. 在 Typeless 设置中，保持快捷键为 **口述 Fn、翻译 Fn + 左 Shift、问任何问题 Fn + Space**；麦克风选择 **Siri Remote Mic**，不要使用 Auto-detect。
-3. 在 SiriRemote“语音”页选择 **Typeless**，然后点击目标输入框，按住遥控器 Siri 键说话、松开结束。
-
-Typeless 模式不切换系统输入法、不改变系统默认麦克风，也不在录音时激活 Typeless 窗口。
-SiriRemote 在音频就绪后点按对应的启动快捷键，排空尾音后统一点按 Fn 结束；每次点按保持 120 ms。
-这是把遥控器的按住操作适配到 Typeless 的开/关式快捷键，并非松开遥控器后继续收音。
-参见 [Typeless 快捷键与麦克风设置](https://www.typeless.com/help/quickstart/settings)。
-
-| 遥控器操作（选择 Typeless 时） | 功能 |
-| --- | --- |
-| 单独按住 Siri | 口述 |
-| 按住 Siri，紧接着点音量加 | 翻译（Fn + 左 Shift） |
-| 按住 Siri，紧接着点音量减 | 问任何问题（Fn + Space） |
-
-先按住 Siri，再在开录前的准备阶段（原有 300 ms 门槛）点音量键，看到 Typeless 语音条后说话。
-全程保持 Siri 按下，说完松开结束。开录后不再切换功能，每次新按住默认口述；组合中的音量键不调节音量。
-组合后不足 300 ms 就松手只取消，不发送 Return。单独音量键和豆包模式下的音量键保持原功能。
-翻译目标语言在 Typeless 设置；“问任何问题”可先选中文字，也可直接提问。
-参见 [翻译](https://www.typeless.com/help/quickstart/translate)与[问任何问题](https://www.typeless.com/help/quickstart/ask-anything)。
-
-“运行中”只确认 Typeless 进程存在，不代表已验证其权限、快捷键或麦克风。
-录音期间不要另用键盘 Fn 或 Typeless 按钮切换录音状态。豆包使用右 Command、Typeless 使用 Fn，
-避免两个工具同时响应；如其他语音软件也响应 Fn，请先关闭其冲突快捷键。
+SiriRemote 不会修改 macOS 默认输入设备。开始语音时，如果当前不是微信输入法，应用只会
+切换一次到微信输入法，等待前台文字输入上下文生效后再保持右 Option；语音结束后保持微信输入法，不切回原输入法。
+不要将微信输入法的按住说话绑定到 Fn，Fn 会触发系统听写或表情面板。
 
 ## 固定按键布局
 
@@ -156,25 +125,21 @@ SiriRemote 在音频就绪后点按对应的启动快捷键，排空尾音后统
 | 播放 / 暂停 | 松开时切换一次播放状态 |
 | 静音 | 松开时切换一次静音状态 |
 | 音量加 / 减 | 调节系统音量；按住连续调节 |
-| Siri 键 | 单击 Return，双击切换语音工具，按住说话 |
+| Siri 键 | 单击 Return，按住说话 |
 
 电源键只能锁定或唤醒锁屏界面，第三方应用不能绕过密码、Touch ID 或系统认证来解锁 Mac。
 返回、方向和音量键使用 macOS 键盘的重复延迟和速度：按下后保持，重复时只发送带重复标记的按下事件，松开时只释放一次，不再模拟连续点按。视频中的长按效果由播放器决定。
-松开 TV 会停止这次左右键的连续选择；被语音组合接管的音量键直到松开前都不会调节音量。
+松开 TV 会停止这次左右键的连续选择。
 断连、睡眠或退出只释放已保持的按键，不触发待松开的锁屏、Return 或媒体切换。
 
 ### Siri 键手势
 
 | 手势 | 行为 |
 | --- | --- |
-| 单次短按后松开 | 等待 300 ms 双击窗口后发送 Return |
-| 连续短按两次 | 切换豆包 / Typeless，不发送 Return、不打开语音 |
+| 短按后松开（不足 300 ms） | 松开时立即发送 Return |
 | 按住至少 300 ms | 开始按住说话；松开后结束录音 |
 
-双击需在第一次松开后的 300 ms 内再次按下，且两次按住都不足 300 ms。若第二次按住达到录音门槛，则按长按录音处理，不切换、不发送回车。
-切换会保存到“语音”页，菜单中的“语音输入”一行同步显示当前选择，不弹出额外提示；不会立即切换 macOS 输入法或抢走输入焦点。只要求另一工具已就绪（豆包已启用 / Typeless 正在运行），当前工具不可用也能切走。目标不可用或上一段录音还在结束时，保持原选择并发出提示音。
-
-按下时会预热采集；按住达到 300 ms 且语音工具与音频就绪后才发送对应语音快捷键，短按不会打开语音。
+按下时会预热采集；按住达到 300 ms 且微信输入法与音频就绪后才保持右 Option，短按不会打开语音。
 1.5 秒内未准备好时会安全中止并释放已按下的键。
 
 ## 设置窗口
@@ -183,7 +148,7 @@ SiriRemote 在音频就绪后点按对应的启动快捷键，排空尾音后统
 
 - **触摸**：触摸板开关、外圈滚轮开关、带档位的指针和滚动速度，以及恢复默认设置。
 - **控制**：查看当前固定按键布局。
-- **语音**：选择豆包或 Typeless；连接区显示遥控器、PacketLogger 和当前所选工具的状态。切换时只替换工具状态行，其他布局不变。
+- **语音**：连接区显示遥控器、PacketLogger 和微信输入法的状态。
 - **权限**：显示辅助功能授权状态、设置开机自启动，并在权限缺失时打开正确的系统设置页面。
 
 触摸关闭后，指针、轻触、拖动和双指手势停止，外圈滚轮仍由独立开关控制。
@@ -199,13 +164,13 @@ A2854 实体麦克风
 → 48 kHz 单声道 PCM
 → 双声道共享 Ring
 → Siri Remote Mic
-→ 豆包输入法 / Typeless
+→ 微信输入法
 ```
 
 PacketLogger 只记录蓝牙 HCI 数据；SiriRemote 重组 ACL/L2CAP/ATT Notification、校验并
 解码 Opus，再将单声道 PCM 复制为双声道交给虚拟麦克风。
 
-豆包模式切换到已启用的输入法并保持右 Command；Typeless 模式不切换输入法，以所选功能的快捷键启动、普通 Fn 结束。
+开始录音时切换到已启用的微信输入法并保持右 Option，结束时松开。
 松开遥控器后等待最后一帧后的 80 ms
 安静窗口（收尾上限 300 ms），再最多等待 750 ms 排空音频。收尾时再次按住 Siri 会保留
 这次按下，上一句结束后接续新会话；新旧音频按 generation 隔离。
@@ -230,7 +195,7 @@ PacketLogger 和音频路由器只在真实 Siri 语音会话有 demand 时启�
 
 ## 权限与异常恢复
 
-- 撤销辅助功能权限时，应用先停止触摸和 HID 输入，再强制释放 mouseUp、右 Command、Fn、App 切换用的 Command、
+- 撤销辅助功能权限时，应用先停止触摸和 HID 输入，再强制释放 mouseUp、Command、Option、Fn、App 切换用的 Command、
   已保持的方向、删除和音量键、重复计时器及所有待执行手势，避免系统输入卡在按下状态。
 - 重新授权后会自动重新建立遥控器检测；如果进程级 HID 授权仍旧失效，只自动重启一次。
 - 断连、睡眠、PacketLogger 或路由器异常、权限丢失和应用退出都会使当前语音 generation
@@ -240,7 +205,7 @@ PacketLogger 和音频路由器只在真实 Siri 语音会话有 demand 时启�
   PCM 仅供 root 和 CoreAudio 服务组访问，App 只读取诊断计数；停止时先撤销音频会话再回收进程。
 - Capture 服务不以 root 直接运行 `/Applications/PacketLogger.app`；它使用 root 所有的工作
   副本，并在采集前验证 Apple 签名、Bundle ID、文件所有权和写权限。
-- 语音采集的临时文件位于 `/private/var/run/com.deanxi.siriremote/`，会在会话结束后清理。
+- 语音采集的临时文件位于 `/private/var/run/com.benjaminzhang.siriremote/`，会在会话结束后清理。
 
 ## 常见问题
 
@@ -258,19 +223,19 @@ PacketLogger 和音频路由器只在真实 Siri 语音会话有 demand 时启�
 确认：
 
 1. 当前有可接收文字的输入框焦点。
-2. 所选豆包输入法已启用且长按模式快捷键为右 Command；或 Typeless 已运行且听写快捷键为 Fn。
+2. 微信输入法已启用，且「按住说话」快捷键为右 Option（⌥）。
 3. `PacketLogger.app` 位于 `/Applications`。
 4. 按住 Siri 键至少 300 ms。
 
 ### 语音界面出现，但没有波形或无法识别
 
-在所选语音工具中确认麦克风为 **Siri Remote Mic**，再检查语音页状态。设备可见不代表遥控器
+在微信输入法中确认麦克风为 **Siri Remote Mic**，再检查语音页状态。设备可见不代表遥控器
 音频已到达，因为虚拟麦克风在无生产者时会输出静音。
 
 ### 查看诊断日志
 
 ```sh
-log stream --level debug --predicate 'subsystem == "com.deanxi.siriremote"'
+log stream --level debug --predicate 'subsystem == "com.benjaminzhang.siriremote"'
 sudo tail -f /Library/Logs/SiriRemote/capture.log
 /Applications/SiriRemote.app/Contents/MacOS/SiriRemote --verify-capture
 ```
@@ -331,7 +296,7 @@ SiriRemote-0.3.2-SHA256SUMS.txt
 
 该开发入口更新 App 及内置 Capture，并迁移旧服务，不重启 CoreAudio。
 修改 Router、HAL 或共享 ABI 时，必须构建并安装完整包。
-CI 同时覆盖实际语音会话状态机、豆包右 Command / Typeless Fn 手势、Capture 身份校验、Router/解析器、HAL 多客户端 I/O，
+CI 同时覆盖实际语音会话状态机、微信输入法右 Option 手势、Capture 身份校验、Router/解析器、HAL 多客户端 I/O，
 以及 ASan/UBSan 下的冷启动挂接、失效会话静音和尾音排空；不代替遥控器与语音工具的实机验收。
 
 仅运行 Core 单元测试：

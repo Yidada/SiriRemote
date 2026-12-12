@@ -7,7 +7,7 @@
     <key>CFBundleExecutable</key>
     <string>SiriRemote</string>
     <key>CFBundleIdentifier</key>
-    <string>com.deanxi.siriremote</string>
+    <string>com.benjaminzhang.siriremote</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>

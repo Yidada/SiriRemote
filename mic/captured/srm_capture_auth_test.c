@@ -47,8 +47,8 @@ int main(int argc, char **argv)
     xpc_dictionary_set_string(message, "operation", "begin");
     xpc_dictionary_set_uint64(message, "session", 1);
     xpc_dictionary_set_uint64(message, "pid", getpid());
-    xpc_dictionary_set_string(message, "identifier", "com.deanxi.siriremote");
-    xpc_dictionary_set_string(message, "team", "96M7FW2XLU");
+    xpc_dictionary_set_string(message, "identifier", "com.benjaminzhang.siriremote");
+    xpc_dictionary_set_string(message, "team", "9247PC9936");
     dispatch_semaphore_t done = dispatch_semaphore_create(0);
     __block int rejected = 0;
     xpc_connection_send_message_with_reply(client, message, queue, ^(xpc_object_t reply) {

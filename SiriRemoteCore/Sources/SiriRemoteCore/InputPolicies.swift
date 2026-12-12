@@ -1,8 +1,8 @@
 import Foundation
 
-/// NX media events and remote HID values are independent streams. A voice chord must be
-/// intercepted even when its NX down arrives before (or without) the matching HID value.
-/// Once a down is consumed, its repeats and up belong to us too, even after Siri is released.
+/// NX media events and remote HID values are independent streams. When the remote's own HID
+/// handler already performed a press, its NX duplicate is suppressed. Once a down is consumed,
+/// its repeats and up belong to us too.
 public struct MediaKeySuppressionPolicy<Key: Hashable> {
     private var suppressedKeys: Set<Key> = []
 
@@ -12,16 +12,12 @@ public struct MediaKeySuppressionPolicy<Key: Hashable> {
         _ key: Key,
         isDown: Bool,
         isRepeat: Bool,
-        volumeButton: VoiceVolumeButton?,
-        handleVoiceChord: (VoiceVolumeButton) -> Bool,
         isDuplicateRemotePress: () -> Bool
     ) -> Bool {
         if !isDown { return suppressedKeys.remove(key) != nil }
         if isRepeat, suppressedKeys.contains(key) { return true }
 
-        // Check the held voice chord first: a last-HID timestamp alone cannot handle NX-first
-        // delivery. Non-volume media keys never enter the voice route.
-        let suppress = volumeButton.map(handleVoiceChord) == true || isDuplicateRemotePress()
+        let suppress = isDuplicateRemotePress()
         if suppress { suppressedKeys.insert(key) }
         else { suppressedKeys.remove(key) }
         // A fresh non-repeat down re-evaluates ownership, recovering from a lost release without

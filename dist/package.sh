@@ -23,9 +23,13 @@ UNINSTALL_PKG="$OUT/$UNINSTALL_NAME"
 FULL_UNSIGNED_PKG="$WORK/$RELEASE_PREFIX-Full-Setup-unsigned.pkg"
 UNINSTALL_UNSIGNED_PKG="$WORK/$RELEASE_PREFIX-Complete-Uninstall-unsigned.pkg"
 MACOS_MIN="${SIRIREMOTE_MACOS_MIN:-13.0}"
-INSTALLER_HELPER_SIGN_IDENTITY="${SIRIREMOTE_SIGN_IDENTITY:-Developer ID Application: ZIAN XI (96M7FW2XLU)}"
-INSTALLER_SIGN_IDENTITY="${SIRIREMOTE_INSTALLER_SIGN_IDENTITY:-Developer ID Installer: ZIAN XI (96M7FW2XLU)}"
+INSTALLER_HELPER_SIGN_IDENTITY="${SIRIREMOTE_SIGN_IDENTITY:-Developer ID Application: Benjamin Zhang (9247PC9936)}"
+INSTALLER_SIGN_IDENTITY="${SIRIREMOTE_INSTALLER_SIGN_IDENTITY:-Developer ID Installer: Benjamin Zhang (9247PC9936)}"
 CODE_SIGN_TIMESTAMP="${SIRIREMOTE_CODESIGN_TIMESTAMP:-none}"
+# Local-only escape hatch for machines without a Developer ID Installer certificate. The payload
+# (App, Capture, router, HAL driver and installer helpers) is still Developer ID Application signed
+# and verified by postinstall; only the outer PKG signature is skipped. Never use for distribution.
+LOCAL_UNSIGNED_PKG="${SIRIREMOTE_LOCAL_UNSIGNED_PKG:-0}"
 
 case "$CODE_SIGN_TIMESTAMP" in
     none) CODE_SIGN_TIMESTAMP_ARGS=(--timestamp=none) ;;
@@ -46,12 +50,14 @@ need "$APP_SOURCE"
 need "$ROOT/mic/driver/SiriRemoteAudio.driver"
 need "$ROOT/mic/router/SiriRemoteAudioRouter"
 need "$APP_SOURCE/Contents/Library/LaunchServices/SiriRemoteCapture"
-need "$APP_SOURCE/Contents/Library/LaunchDaemons/com.deanxi.siriremote.capture.plist"
-/usr/bin/security find-identity -v -p basic \
-    | /usr/bin/grep -Fq "\"$INSTALLER_SIGN_IDENTITY\"" || {
-    echo "required Installer signing identity is unavailable: $INSTALLER_SIGN_IDENTITY" >&2
-    exit 1
-}
+need "$APP_SOURCE/Contents/Library/LaunchDaemons/com.benjaminzhang.siriremote.capture.plist"
+if [ "$LOCAL_UNSIGNED_PKG" != 1 ]; then
+    /usr/bin/security find-identity -v -p basic \
+        | /usr/bin/grep -Fq "\"$INSTALLER_SIGN_IDENTITY\"" || {
+        echo "required Installer signing identity is unavailable: $INSTALLER_SIGN_IDENTITY" >&2
+        exit 1
+    }
+fi
 
 /bin/rm -rf "$WORK" "$OUT"
 /bin/mkdir -p "$FULL_ROOT/Applications" \
@@ -126,10 +132,10 @@ xcrun clang -O2 -Wall -Wextra -Werror "$ROOT/dist/shm_cleanup.c" \
 
 /usr/bin/pkgbuild --root "$FULL_ROOT" --scripts "$FULL_SCRIPTS" \
     --component-plist "$COMPONENTS_PLIST" \
-    --identifier com.deanxi.siriremote.full --version "$VERSION" \
+    --identifier com.benjaminzhang.siriremote.full --version "$VERSION" \
     --install-location / --ownership recommended "$FULL_UNSIGNED_PKG"
 /usr/bin/pkgbuild --nopayload --scripts "$UNINSTALL_SCRIPTS" \
-    --identifier com.deanxi.siriremote.uninstall --version "$VERSION" "$UNINSTALL_UNSIGNED_PKG"
+    --identifier com.benjaminzhang.siriremote.uninstall --version "$VERSION" "$UNINSTALL_UNSIGNED_PKG"
 
 # macOS 26 attaches a protected com.apple.provenance xattr even to locally-created files. pkgbuild
 # serializes that metadata as zero-byte `._*` AppleDouble entries despite COPYFILE_DISABLE. Repack
@@ -176,12 +182,17 @@ repack_without_appledouble "$UNINSTALL_UNSIGNED_PKG"
 [ -f "$WORK/uninstall-expanded/Scripts/postinstall" ]
 [ -z "$(/usr/bin/find "$WORK/full-expanded" "$WORK/uninstall-expanded" -name '._*' -print -quit)" ]
 
-/usr/bin/productsign --sign "$INSTALLER_SIGN_IDENTITY" --timestamp \
-    "$FULL_UNSIGNED_PKG" "$FULL_PKG"
-/usr/bin/productsign --sign "$INSTALLER_SIGN_IDENTITY" --timestamp \
-    "$UNINSTALL_UNSIGNED_PKG" "$UNINSTALL_PKG"
-/usr/sbin/pkgutil --check-signature "$FULL_PKG"
-/usr/sbin/pkgutil --check-signature "$UNINSTALL_PKG"
+if [ "$LOCAL_UNSIGNED_PKG" = 1 ]; then
+    /bin/cp "$FULL_UNSIGNED_PKG" "$FULL_PKG"
+    /bin/cp "$UNINSTALL_UNSIGNED_PKG" "$UNINSTALL_PKG"
+else
+    /usr/bin/productsign --sign "$INSTALLER_SIGN_IDENTITY" --timestamp \
+        "$FULL_UNSIGNED_PKG" "$FULL_PKG"
+    /usr/bin/productsign --sign "$INSTALLER_SIGN_IDENTITY" --timestamp \
+        "$UNINSTALL_UNSIGNED_PKG" "$UNINSTALL_PKG"
+    /usr/sbin/pkgutil --check-signature "$FULL_PKG"
+    /usr/sbin/pkgutil --check-signature "$UNINSTALL_PKG"
+fi
 
 (
     cd "$OUT"
@@ -191,5 +202,9 @@ repack_without_appledouble "$UNINSTALL_UNSIGNED_PKG"
 echo "✓ $FULL_PKG"
 echo "✓ $UNINSTALL_PKG"
 echo "✓ $OUT/$CHECKSUM_NAME"
-echo "✓ PKG signed with $INSTALLER_SIGN_IDENTITY"
+if [ "$LOCAL_UNSIGNED_PKG" = 1 ]; then
+    echo "⚠ LOCAL ONLY: PKG is not Installer-signed; do not distribute."
+else
+    echo "✓ PKG signed with $INSTALLER_SIGN_IDENTITY"
+fi
 echo "⚠ PKG has not been notarized or stapled."

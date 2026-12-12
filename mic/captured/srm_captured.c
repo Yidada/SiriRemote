@@ -37,9 +37,9 @@
 extern char **environ;
 
 // --- fixed product paths -----------------------------------------------------------------------
-#define CAPTURE_READY_NOTIF_NAME "com.deanxi.siriremote.audio.capture-ready"
-#define CAPTURE_SERVICE_NOTIF_NAME "com.deanxi.siriremote.capture-service"
-#define RUNTIME_DIR   "/private/var/run/com.deanxi.siriremote"
+#define CAPTURE_READY_NOTIF_NAME "com.benjaminzhang.siriremote.audio.capture-ready"
+#define CAPTURE_SERVICE_NOTIF_NAME "com.benjaminzhang.siriremote.capture-service"
+#define RUNTIME_DIR   "/private/var/run/com.benjaminzhang.siriremote"
 #define PKLG_PATH     RUNTIME_DIR "/capture.pklg"
 #define READY_PATH    RUNTIME_DIR "/capture-service-ready"
 #define SUPPORT_DIR   "/Library/Application Support/SiriRemote"
@@ -669,7 +669,7 @@ int main(void)
     signal(SIGTERM, SIG_IGN);
     signal(SIGINT, SIG_IGN);
     signal(SIGPIPE, SIG_IGN);
-    g_work_queue = dispatch_queue_create("com.deanxi.siriremote.capture.prepare", DISPATCH_QUEUE_SERIAL);
+    g_work_queue = dispatch_queue_create("com.benjaminzhang.siriremote.capture.prepare", DISPATCH_QUEUE_SERIAL);
     g_clock = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
     dispatch_source_set_event_handler(g_clock, ^{ clock_tick(); });
     dispatch_source_set_timer(g_clock, DISPATCH_TIME_FOREVER, DISPATCH_TIME_FOREVER, 0);

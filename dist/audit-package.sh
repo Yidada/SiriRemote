@@ -9,9 +9,9 @@ OUTPUT_NAME="${SIRIREMOTE_PACKAGE_OUTPUT_NAME:-out}"
 FULL_PKG="$ROOT/dist/$OUTPUT_NAME/SiriRemote-$VERSION-Full-Setup.pkg"
 UNINSTALL_PKG="$ROOT/dist/$OUTPUT_NAME/SiriRemote-$VERSION-Complete-Uninstall.pkg"
 CHECKSUM_FILE="$ROOT/dist/$OUTPUT_NAME/SiriRemote-$VERSION-SHA256SUMS.txt"
-EXPECTED_TEAM="96M7FW2XLU"
-EXPECTED_AUTHORITY="Developer ID Application: ZIAN XI (96M7FW2XLU)"
-EXPECTED_INSTALLER_AUTHORITY="Developer ID Installer: ZIAN XI (96M7FW2XLU)"
+EXPECTED_TEAM="9247PC9936"
+EXPECTED_AUTHORITY="Developer ID Application: Benjamin Zhang (9247PC9936)"
+EXPECTED_INSTALLER_AUTHORITY="Developer ID Installer: Benjamin Zhang (9247PC9936)"
 
 [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]] || {
     echo "usage: dist/audit-package.sh [numeric-version]" >&2
@@ -33,7 +33,7 @@ DRIVER="$PAYLOAD/Library/Audio/Plug-Ins/HAL/SiriRemoteAudio.driver"
 SUPPORT="$PAYLOAD/Library/Application Support/SiriRemote"
 CAPTURE="$APP/Contents/Library/LaunchServices/SiriRemoteCapture"
 ROUTER="$SUPPORT/SiriRemoteAudioRouter"
-LAUNCHD="$APP/Contents/Library/LaunchDaemons/com.deanxi.siriremote.capture.plist"
+LAUNCHD="$APP/Contents/Library/LaunchDaemons/com.benjaminzhang.siriremote.capture.plist"
 PACKAGE_INFO="$AUDIT_DIR/full/PackageInfo"
 WATCHDOG="$AUDIT_DIR/full/Scripts/SiriRemoteCoreAudioWatchdog"
 PROCESS_VERIFIER="$AUDIT_DIR/full/Scripts/SiriRemoteProcessVerifier"
@@ -50,7 +50,7 @@ for required in "$APP" "$DRIVER" "$CAPTURE" "$ROUTER" "$LAUNCHD" \
     "$AUDIT_DIR/uninstall/Scripts/SiriRemoteShmCleanup"; do
     [ -e "$required" ] || { echo "package is missing $required" >&2; exit 1; }
 done
-[ ! -e "$PAYLOAD/Library/LaunchDaemons/com.deanxi.siriremote.capture.plist" ]
+[ ! -e "$PAYLOAD/Library/LaunchDaemons/com.benjaminzhang.siriremote.capture.plist" ]
 [ ! -e "$SUPPORT/SiriRemoteCapture" ]
 /usr/bin/cmp "$ROOT/dist/capture-service.sh" "$AUDIT_DIR/full/Scripts/capture-service.sh"
 /usr/bin/cmp "$ROOT/dist/capture-service.sh" "$AUDIT_DIR/uninstall/Scripts/capture-service.sh"
@@ -72,20 +72,20 @@ if /usr/bin/grep -Eq 'chown -R root:wheel "\$SUPPORT"|chmod -RN "\$SUPPORT"' \
 fi
 /usr/bin/grep -Fq 'stop_siriremote_processes' "$AUDIT_DIR/full/Scripts/postinstall"
 /usr/bin/grep -Fq 'requires a logged-in console user' "$AUDIT_DIR/full/Scripts/postinstall"
-/usr/bin/grep -Fq 'verify_expected_signature "$APP" com.deanxi.siriremote' \
+/usr/bin/grep -Fq 'verify_expected_signature "$APP" com.benjaminzhang.siriremote' \
     "$AUDIT_DIR/full/Scripts/postinstall"
-/usr/bin/grep -Fq 'Developer ID Application: ZIAN XI (96M7FW2XLU)' \
+/usr/bin/grep -Fq 'Developer ID Application: Benjamin Zhang (9247PC9936)' \
     "$AUDIT_DIR/full/Scripts/postinstall"
 /usr/bin/grep -Fq 'verify_single_live_app "$console_uid"' \
     "$AUDIT_DIR/full/Scripts/postinstall"
 /usr/bin/grep -Fq 'Never leave a duplicate, wrong-UID or wrong-path input process alive' \
     "$AUDIT_DIR/full/Scripts/postinstall"
-if /usr/bin/grep -Fq '/private/var/tmp/com.deanxi.siriremote.install-backup' \
+if /usr/bin/grep -Fq '/private/var/tmp/com.benjaminzhang.siriremote.install-backup' \
     "$AUDIT_DIR/full/Scripts/preinstall" "$AUDIT_DIR/full/Scripts/postinstall"; then
     echo "installer still uses the attacker-writable fixed rollback path" >&2
     exit 1
 fi
-/usr/bin/grep -Fq 'INSTALL_STATE="/private/var/run/com.deanxi.siriremote-installer"' \
+/usr/bin/grep -Fq 'INSTALL_STATE="/private/var/run/com.benjaminzhang.siriremote-installer"' \
     "$AUDIT_DIR/full/Scripts/preinstall"
 /usr/bin/grep -Fq 'mktemp -d "$INSTALL_STATE/backup.XXXXXX"' \
     "$AUDIT_DIR/full/Scripts/preinstall"
@@ -116,7 +116,7 @@ if [ "$relocatable_count" != "0" ]; then
     exit 1
 fi
 app_package_path="$(/usr/bin/xmllint --xpath \
-    'string(/pkg-info/bundle[@id="com.deanxi.siriremote"]/@path)' "$PACKAGE_INFO")"
+    'string(/pkg-info/bundle[@id="com.benjaminzhang.siriremote"]/@path)' "$PACKAGE_INFO")"
 if [ "$app_package_path" != "./Applications/SiriRemote.app" ]; then
     echo "unexpected SiriRemote app package path: $app_package_path" >&2
     exit 1
@@ -152,8 +152,8 @@ assert_signature() {
     fi
 }
 
-assert_signature "$APP" com.deanxi.siriremote forbidden
-assert_signature "$DRIVER" com.deanxi.siriremote.audio.driver required
+assert_signature "$APP" com.benjaminzhang.siriremote forbidden
+assert_signature "$DRIVER" com.benjaminzhang.siriremote.audio.driver required
 assert_signature "$CAPTURE" SiriRemoteCapture required
 assert_signature "$ROUTER" SiriRemoteAudioRouter required
 assert_signature "$WATCHDOG" SiriRemoteCoreAudioWatchdog required
@@ -199,16 +199,16 @@ case "$APP_SYMBOLS" in
 esac
 
 [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Contents/Info.plist")" \
-    = com.deanxi.siriremote ]
+    = com.benjaminzhang.siriremote ]
 [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$DRIVER/Contents/Info.plist")" \
-    = com.deanxi.siriremote.audio.driver ]
+    = com.benjaminzhang.siriremote.audio.driver ]
 [ "$(/usr/libexec/PlistBuddy -c 'Print :Label' "$LAUNCHD")" \
-    = com.deanxi.siriremote.capture ]
+    = com.benjaminzhang.siriremote.capture ]
 [ "$(/usr/libexec/PlistBuddy -c 'Print :BundleProgram' "$LAUNCHD")" \
     = Contents/Library/LaunchServices/SiriRemoteCapture ]
 ! /usr/libexec/PlistBuddy -c 'Print :ProgramArguments' "$LAUNCHD" >/dev/null 2>&1
-[ "$(/usr/bin/plutil -extract MachServices raw -o - "$LAUNCHD")" = com.deanxi.siriremote.capture ]
-[ "$(/usr/libexec/PlistBuddy -c 'Print :MachServices:com.deanxi.siriremote.capture' "$LAUNCHD")" = true ]
+[ "$(/usr/bin/plutil -extract MachServices raw -o - "$LAUNCHD")" = com.benjaminzhang.siriremote.capture ]
+[ "$(/usr/libexec/PlistBuddy -c 'Print :MachServices:com.benjaminzhang.siriremote.capture' "$LAUNCHD")" = true ]
 
 if /usr/bin/find "$PAYLOAD" \
     \( -iname '*PacketLogger*' -o -iname '*HyperVibe*' -o -iname '*SiriRemoteForge*' \

@@ -3,7 +3,7 @@ import ApplicationServices
 import Darwin
 import IOKit.hid
 
-enum DoubaoInputSourceStatus: Equatable {
+enum WeTypeInputSourceStatus: Equatable {
     case notInstalled
     case disabled
     case enabled
@@ -18,16 +18,15 @@ struct SystemReadinessSnapshot: Equatable {
     let captureServiceStatus: InstalledServiceStatus
     let captureRequiresApproval: Bool
     let packetLoggerInstalled: Bool
-    let doubaoInputSourceStatus: DoubaoInputSourceStatus
-    let typelessStatus: TypelessStatus
+    let weTypeInputSourceStatus: WeTypeInputSourceStatus
 
     var corePermissionsGranted: Bool { accessibilityGranted }
-    var doubaoInputSourceEnabled: Bool { doubaoInputSourceStatus == .enabled }
+    var weTypeInputSourceEnabled: Bool { weTypeInputSourceStatus == .enabled }
 }
 
 enum SystemReadiness {
     private static let captureServiceNotification =
-        "com.deanxi.siriremote.capture-service"
+        "com.benjaminzhang.siriremote.capture-service"
     static let driverPath = "/Library/Audio/Plug-Ins/HAL/SiriRemoteAudio.driver"
     static let supportPath = "/Library/Application Support/SiriRemote"
     static let packetLoggerPath =
@@ -54,14 +53,14 @@ enum SystemReadiness {
             advertisedPID: registration == .enabled ? captureServicePID() : nil,
             isProcessAlive: processIsAlive
         )
-        let doubao = DoubaoInputSourceCoordinator()
-        let doubaoStatus: DoubaoInputSourceStatus
-        if doubao.isAvailable {
-            doubaoStatus = .enabled
-        } else if doubao.isInstalled {
-            doubaoStatus = .disabled
+        let weType = WeTypeInputSourceCoordinator()
+        let weTypeStatus: WeTypeInputSourceStatus
+        if weType.isAvailable {
+            weTypeStatus = .enabled
+        } else if weType.isInstalled {
+            weTypeStatus = .disabled
         } else {
-            doubaoStatus = .notInstalled
+            weTypeStatus = .notInstalled
         }
 
         return SystemReadinessSnapshot(
@@ -72,8 +71,7 @@ enum SystemReadiness {
             captureServiceStatus: captureStatus,
             captureRequiresApproval: registration == .requiresApproval,
             packetLoggerInstalled: fm.isExecutableFile(atPath: packetLoggerPath),
-            doubaoInputSourceStatus: doubaoStatus,
-            typelessStatus: TypelessIntegration.status
+            weTypeInputSourceStatus: weTypeStatus
         )
     }
 
@@ -114,8 +112,8 @@ enum SystemReadiness {
         openSystemSettingsPane("com.apple.Keyboard-Settings.extension")
     }
 
-    static func openDoubaoDownload() {
-        if let url = URL(string: "https://srf.doubao.com/") {
+    static func openWeTypeDownload() {
+        if let url = URL(string: "https://z.weixin.qq.com/") {
             NSWorkspace.shared.open(url)
         }
     }

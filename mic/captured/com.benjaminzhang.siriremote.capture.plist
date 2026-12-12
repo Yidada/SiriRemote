@@ -3,14 +3,14 @@
 <plist version="1.0">
 <dict>
     <key>Label</key>
-    <string>com.deanxi.siriremote.capture</string>
+    <string>com.benjaminzhang.siriremote.capture</string>
     <key>BundleProgram</key>
     <string>Contents/Library/LaunchServices/SiriRemoteCapture</string>
     <key>RunAtLoad</key>
     <true/>
     <key>MachServices</key>
     <dict>
-        <key>com.deanxi.siriremote.capture</key>
+        <key>com.benjaminzhang.siriremote.capture</key>
         <true/>
     </dict>
     <key>KeepAlive</key>

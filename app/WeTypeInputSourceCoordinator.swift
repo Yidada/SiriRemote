@@ -2,10 +2,10 @@ import AppKit
 import Carbon
 import Foundation
 
-/// Selects an already-enabled Doubao input source and leaves it selected after the voice session.
-final class DoubaoInputSourceCoordinator {
-    private static let targetID = "com.bytedance.inputmethod.doubaoime.pinyin"
-    private static let bundleID = "com.bytedance.inputmethod.doubaoime"
+/// Selects an already-enabled WeType input source and leaves it selected after the voice session.
+final class WeTypeInputSourceCoordinator {
+    private static let targetID = "com.tencent.inputmethod.wetype.pinyin"
+    private static let bundleID = "com.tencent.inputmethod.wetype"
     private static let thirdPartySourcesDomain = "com.apple.inputsources" as CFString
     private static let thirdPartySourcesKey = "AppleEnabledThirdPartyInputSources" as CFString
     private static let legacySourcesDomain = "com.apple.HIToolbox" as CFString
@@ -28,7 +28,7 @@ final class DoubaoInputSourceCoordinator {
     var currentSourceID: String? { Self.currentInputSourceID() }
 
     @discardableResult
-    func selectDoubao() -> Bool {
+    func selectWeType() -> Bool {
         guard Self.isConfiguredAsEnabled else { return false }
         if isSelected { return true }
         guard let source = Self.inputSource(
@@ -62,13 +62,13 @@ final class DoubaoInputSourceCoordinator {
             key: thirdPartySourcesKey,
             domain: thirdPartySourcesDomain
         ) {
-            return containsDoubao(entries)
+            return containsWeType(entries)
         }
         guard let entries = enabledSourceEntries(
             key: legacySourcesKey,
             domain: legacySourcesDomain
         ) else { return false }
-        return containsDoubao(entries)
+        return containsWeType(entries)
     }
 
     private static func enabledSourceEntries(key: CFString,
@@ -82,7 +82,7 @@ final class DoubaoInputSourceCoordinator {
         ) as? [[String: Any]]
     }
 
-    private static func containsDoubao(_ entries: [[String: Any]]) -> Bool {
+    private static func containsWeType(_ entries: [[String: Any]]) -> Bool {
         return entries.contains { entry in
             (entry["Input Mode"] as? String) == targetID
                 || (entry["Bundle ID"] as? String) == bundleID

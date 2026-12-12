@@ -661,7 +661,7 @@ static UInt32 SRM_RingRender(SRMRingReader* r, uint64_t w, int64_t inNow,
 // concurrent transitions). notify_* is mach IPC to notifyd and must NEVER be added to the
 // real-time ReadInput path.
 // ------------------------------------------------------------------------------------------------
-#define kSRM_ConsumersNotification  "com.deanxi.siriremote.audio.consumers"
+#define kSRM_ConsumersNotification  "com.benjaminzhang.siriremote.audio.consumers"
 static int                          gSRM_NotifyToken = NOTIFY_TOKEN_INVALID;
 static const char*                  gSRM_ConsumersName = kSRM_ConsumersNotification;
 

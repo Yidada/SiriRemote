@@ -13,7 +13,6 @@ final class SimplifiedConfigTests: XCTestCase {
         XCTAssertTrue(config.settings.touchEnabled)
         XCTAssertTrue(config.settings.circularScroll.enabled)
         XCTAssertEqual(config.settings.cursorSpeed, 0.6)
-        XCTAssertEqual(config.settings.voiceTarget, .doubao)
     }
 
     func testRoundTripKeepsSettingsOnlySchema() throws {
@@ -63,16 +62,17 @@ final class SimplifiedConfigTests: XCTestCase {
         XCTAssertFalse(changed.settings.touchEnabled)
     }
 
-    func testTypelessSelectionPersistsWithoutInputSourceSwitching() throws {
-        let config = try ConfigLoader.load("""
-        { "settings": { "voiceTarget": "typeless", "cursorSpeed": 1.0 } }
-        """)
-        XCTAssertEqual(config.settings.voiceTarget, .typeless)
-        XCTAssertFalse(config.settings.voiceTarget.requiresInputSourceSelection)
-        XCTAssertTrue(VoiceTarget.doubao.requiresInputSourceSelection)
-        XCTAssertEqual(try ConfigLoader.load(ConfigWriter.serialize(config)), config)
-        XCTAssertThrowsError(try ConfigLoader.load("""
-        { "settings": { "voiceTarget": "unknown" } }
-        """))
+    /// Builds that offered Typeless persisted `voiceTarget`. Such a config must keep loading, and
+    /// the retired key is dropped the next time the App saves.
+    func testRetiredVoiceTargetIsAcceptedAndDropped() throws {
+        for value in ["\"doubao\"", "\"typeless\""] {
+            let config = try ConfigLoader.load("""
+            { "settings": { "voiceTarget": \(value), "cursorSpeed": 1.0 } }
+            """)
+            XCTAssertEqual(config.settings.cursorSpeed, 1.0)
+            let serialized = try ConfigWriter.serialize(config)
+            XCTAssertFalse(serialized.contains("voiceTarget"))
+            XCTAssertEqual(try ConfigLoader.load(serialized), config)
+        }
     }
 }

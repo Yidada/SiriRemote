@@ -9,7 +9,7 @@ bootstrap_source="${bootstrap_source//\/bin\/launchctl/fake_launchctl}"
 bootstrap_source="${bootstrap_source//\/usr\/bin\/perl/fake_pause}"
 eval "$bootstrap_source"
 
-PLIST=/Library/LaunchDaemons/com.deanxi.siriremote.capture.plist
+PLIST=/Library/LaunchDaemons/com.benjaminzhang.siriremote.capture.plist
 fake_launchctl() {
     [ "$#" -eq 3 ] && [ "$1" = bootstrap ] && [ "$2" = system ] && [ "$3" = "$PLIST" ] \
         || exit 1

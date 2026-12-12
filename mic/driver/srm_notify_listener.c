@@ -8,7 +8,7 @@
 #include <stdio.h>
 #include <time.h>
 
-#define kConsumersNotification "com.deanxi.siriremote.audio.consumers"
+#define kConsumersNotification "com.benjaminzhang.siriremote.audio.consumers"
 
 // Seconds since listener launch — lets a validation run correlate fires with client start/stop.
 static double elapsed(void)

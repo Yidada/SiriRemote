@@ -3,7 +3,7 @@ import ServiceManagement
 
 /// The service belongs to this signed App bundle. It is deliberately independent of Open at Login.
 enum CaptureService {
-    static let plistName = "com.deanxi.siriremote.capture.plist"
+    static let plistName = "com.benjaminzhang.siriremote.capture.plist"
     static let executableRelativePath = "Contents/Library/LaunchServices/SiriRemoteCapture"
     static let plistRelativePath = "Contents/Library/LaunchDaemons/" + plistName
 

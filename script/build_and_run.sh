@@ -3,8 +3,8 @@ set -Eeuo pipefail
 
 MODE="${1:-run}"
 APP_NAME="SiriRemote"
-BUNDLE_ID="com.deanxi.siriremote"
-STABLE_SIGN_IDENTITY="Developer ID Application: ZIAN XI (96M7FW2XLU)"
+BUNDLE_ID="com.benjaminzhang.siriremote"
+STABLE_SIGN_IDENTITY="Developer ID Application: Benjamin Zhang (9247PC9936)"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 STAGE_DIR="$ROOT_DIR/dist/local"
 STAGE_APP="$STAGE_DIR/SiriRemote.app"
@@ -193,7 +193,7 @@ case "$MODE" in
         cleanup_install_work
         trap - EXIT INT TERM HUP
         exec /usr/bin/log stream --info --style compact \
-            --predicate 'process == "SiriRemote" OR subsystem == "com.deanxi.siriremote"'
+            --predicate 'process == "SiriRemote" OR subsystem == "com.benjaminzhang.siriremote"'
         ;;
     run|--verify|verify)
         open_live_app

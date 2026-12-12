@@ -45,27 +45,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         voiceCoordinator = voice
         input.onSiriButtonEdge = { [weak voice] pressed in voice?.handleSiri(pressed: pressed) }
         input.onSiriButtonCancelled = { [weak voice] in voice?.abort(reason: "语音按键已取消") }
-        input.onVoiceVolumeButton = { [weak voice] button in
-            voice?.handleVoiceVolumeButton(button) ?? false
-        }
         input.onButtonActivity = { [weak touch] in touch?.tryReconnectTrackpad() }
 
         let model = SettingsModel(config: config)
         settingsModel = model
         model.onConfigChanged = { [weak self] updated in self?.apply(updated, isReload: true) }
-        voice.onSwitchVoiceTarget = { [weak model] in
-            guard let model else { return }
-            if let error = model.switchVoiceTarget() {
-                NSSound.beep()
-                rmDebug("🎙 double tap kept current voice target: \(error)")
-            } else {
-                rmDebug("🎙 double tap selected voice target=\(model.voiceTarget.rawValue)")
-            }
-        }
-        voice.onSwitchVoiceTargetUnavailable = {
-            NSSound.beep()
-            rmDebug("🎙 double tap kept current voice target: recording is still finishing")
-        }
 
         let window = SettingsWindowController(model: model)
         settingsWindow = window
@@ -91,8 +75,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             remoteInputHandler?.prepareForConfigurationReload()
         }
         let settings = config.settings
-        voiceCoordinator?.setTarget(settings.voiceTarget)
-        menuBarManager?.updateVoiceTarget(settings.voiceTarget)
         touchHandler?.setTouchEnabled(settings.touchEnabled)
         touchHandler?.cursorSpeed = CGFloat(settings.cursorSpeed)
         touchHandler?.cursorDeadzone = CGFloat(settings.cursorDeadzone)
@@ -157,9 +139,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         interceptor.onMediaKey = { [weak remoteInputHandler] key in
             remoteInputHandler?.shouldSuppressMediaKey(key) ?? false
         }
-        interceptor.onVoiceVolumeButton = { [weak voiceCoordinator] button in
-            voiceCoordinator?.handleVoiceVolumeButton(button) ?? false
-        }
         interceptor.onAccessibilityRevoked = { [weak self] in
             Task { @MainActor in
                 guard let self else { return }
@@ -217,7 +196,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         inputSourcesObserver = DistributedNotificationCenter.default().addObserver(
-            forName: DoubaoInputSourceCoordinator.enabledSourcesDidChangeNotification,
+            forName: WeTypeInputSourceCoordinator.enabledSourcesDidChangeNotification,
             object: nil,
             queue: .main
         ) { [weak self] _ in

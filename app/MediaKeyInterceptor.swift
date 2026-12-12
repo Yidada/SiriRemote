@@ -20,7 +20,6 @@ class MediaKeyInterceptor {
     private var suppression = MediaKeySuppressionPolicy<MediaKeyType>()
 
     var onMediaKey: ((MediaKeyType) -> Bool)?
-    var onVoiceVolumeButton: ((VoiceVolumeButton) -> Bool)?
     var onAccessibilityRevoked: (() -> Void)?
 
     enum MediaKeyType: Hashable {
@@ -182,23 +181,9 @@ class MediaKeyInterceptor {
         }
         
         if let key = mediaKey {
-            let volumeButton: VoiceVolumeButton?
-            switch key {
-            case .volumeUp: volumeButton = .up
-            case .volumeDown: volumeButton = .down
-            default: volumeButton = nil
-            }
-            let voiceHandler = onVoiceVolumeButton
             let mediaHandler = onMediaKey
             let suppressed = suppression.shouldSuppress(
-                key, isDown: isKeyDown, isRepeat: isRepeat, volumeButton: volumeButton,
-                handleVoiceChord: { button in
-                    // NX events do not expose a reliable remote identity. Scope this fallback to
-                    // a physical Siri hold in Typeless, not all volume events or audio sessions.
-                    let consumed = voiceHandler?(button) ?? false
-                    if consumed { rmDebug("🎚 Typeless voice chord consumed system media key \(key)") }
-                    return consumed
-                },
+                key, isDown: isKeyDown, isRepeat: isRepeat,
                 isDuplicateRemotePress: { mediaHandler?(key) ?? false }
             )
             if key == .mute || key == .playPause {

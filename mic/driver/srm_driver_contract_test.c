@@ -479,14 +479,14 @@ static AudioObjectID translate_uid(AudioServerPlugInDriverRef driver,
 static void check_uid_translation(AudioServerPlugInDriverRef driver)
 {
     OSStatus status = noErr;
-    CFStringRef boxUID = CFSTR("com.deanxi.siriremote.audio.box.v1");
+    CFStringRef boxUID = CFSTR("com.benjaminzhang.siriremote.audio.box.v1");
     AudioObjectID translated = translate_uid(
         driver, kAudioPlugInPropertyTranslateUIDToBox,
         boxUID, sizeof(boxUID), &status);
     CHECK(status == noErr && translated == kAudioObjectUnknown,
           "box UID translation status=%d object=%u", status, translated);
 
-    CFStringRef deviceUID = CFSTR("com.deanxi.siriremote.audio.device.v1");
+    CFStringRef deviceUID = CFSTR("com.benjaminzhang.siriremote.audio.device.v1");
     translated = translate_uid(
         driver, kAudioPlugInPropertyTranslateUIDToDevice,
         deviceUID, sizeof(deviceUID), &status);
@@ -608,7 +608,7 @@ static void check_reconciliation_stability(AudioServerPlugInDriverRef driver)
 {
     const AudioObjectID expectedDevice[] = { kObjectID_Device };
     AudioObjectID values[4] = {0};
-    CFStringRef deviceUID = CFSTR("com.deanxi.siriremote.audio.device.v1");
+    CFStringRef deviceUID = CFSTR("com.benjaminzhang.siriremote.audio.device.v1");
 
     for (unsigned iteration = 0; iteration < 20000; ++iteration)
     {

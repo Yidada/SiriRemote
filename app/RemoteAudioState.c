@@ -19,7 +19,7 @@ static void initialize_client(void)
 {
     static dispatch_once_t once;
     dispatch_once(&once, ^{
-        gQueue = dispatch_queue_create("com.deanxi.siriremote.capture.client", DISPATCH_QUEUE_SERIAL);
+        gQueue = dispatch_queue_create("com.benjaminzhang.siriremote.capture.client", DISPATCH_QUEUE_SERIAL);
         mach_timebase_info_data_t info;
         mach_timebase_info(&info);
         gFreshnessTicks = NSEC_PER_SEC * (uint64_t)info.denom / info.numer / 4;

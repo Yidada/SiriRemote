@@ -13,13 +13,13 @@
 #define SIRI_REMOTE_MIC_CONFIG_H
 
 #define kDriver_Name             "SiriRemoteAudio"
-#define kPlugIn_BundleID         "com.deanxi.siriremote.audio.driver"
+#define kPlugIn_BundleID         "com.benjaminzhang.siriremote.audio.driver"
 #define kPlugIn_Icon             ""
 #define kHas_Driver_Name_Format  0            // no " 2ch" suffix — use a fixed name
-#define kBox_UID                 "com.deanxi.siriremote.audio.box.v1"
-#define kDevice_UID              "com.deanxi.siriremote.audio.device.v1"
-#define kDevice2_UID             "com.deanxi.siriremote.audio.device.hidden.v1"
-#define kDevice_ModelUID         "com.deanxi.siriremote.audio.model.v1"
+#define kBox_UID                 "com.benjaminzhang.siriremote.audio.box.v1"
+#define kDevice_UID              "com.benjaminzhang.siriremote.audio.device.v1"
+#define kDevice2_UID             "com.benjaminzhang.siriremote.audio.device.hidden.v1"
+#define kDevice_ModelUID         "com.benjaminzhang.siriremote.audio.model.v1"
 #define kDevice_Name             "Siri Remote Mic"
 #define kDevice2_Name            "Siri Remote Mic (hidden)"
 #define kManufacturer_Name       "SiriRemote"

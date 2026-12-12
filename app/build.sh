@@ -18,8 +18,7 @@ SWIFT_FILES=(
     "RemoteInputHandler.swift"
     "FixedKeyEmitter.swift"
     "HeldButtonEmitter.swift"
-    "DoubaoInputSourceCoordinator.swift"
-    "TypelessIntegration.swift"
+    "WeTypeInputSourceCoordinator.swift"
     "VoiceKeyEmitter.swift"
     "AppSwitcherKeyLatch.swift"
     "RemoteAudioDemand.swift"
@@ -53,7 +52,7 @@ SWIFT_FILES=(
 
 SDK_PATH="$(xcrun --show-sdk-path --sdk macosx)"
 ARCH="$(uname -m)"
-MODULE_CACHE="/private/tmp/com.deanxi.siriremote-app-module-cache-$ARCH"
+MODULE_CACHE="/private/tmp/com.benjaminzhang.siriremote-app-module-cache-$ARCH"
 mkdir -p "$MODULE_CACHE"
 if [ "$ARCH" = "arm64" ]; then
     TARGET="arm64-apple-macosx13.0"

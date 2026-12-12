@@ -284,21 +284,7 @@ private struct ControlSettingsView: View {
             }
             Section(L("Siri Voice Button")) {
                 LabeledContent(L("Single Tap"), value: L("Send Return")).settingsRow()
-                LabeledContent(
-                    L("Double Tap"),
-                    value: L("Switch Doubao / Typeless")
-                ).settingsRow()
                 LabeledContent(L("Hold"), value: L("Voice Input")).settingsRow()
-            }
-            Section(L("Typeless Shortcuts")) {
-                LabeledContent(
-                    L("Siri Voice Button + Volume Up"),
-                    value: L("Translate")
-                ).settingsRow()
-                LabeledContent(
-                    L("Siri Voice Button + Volume Down"),
-                    value: L("Ask Anything")
-                ).settingsRow()
             }
         }
         .formStyle(.grouped)
@@ -357,14 +343,7 @@ private struct VoiceSettingsView: View {
     var body: some View {
         Form {
             Section(L("Voice Input")) {
-                Picker(L("Voice App"), selection: Binding(
-                    get: { model.voiceTarget },
-                    set: { value in model.updateSettings { $0.voiceTarget = value } }
-                )) {
-                    Text(L("Doubao Input Method")).tag(VoiceTarget.doubao)
-                    Text("Typeless").tag(VoiceTarget.typeless)
-                }
-                .settingsRow()
+                LabeledContent(L("Voice App"), value: L("WeType Input Method")).settingsRow()
             }
             Section(L("Connections")) {
                 StatusRow(
@@ -385,25 +364,13 @@ private struct VoiceSettingsView: View {
                         ? nil
                         : SystemReadiness.openPacketLoggerDownload
                 )
-                if model.voiceTarget == .doubao {
-                    StatusRow(
-                        title: L("Doubao Input Method"),
-                        ready: model.readiness.doubaoInputSourceStatus == .enabled,
-                        detail: doubaoDetail,
-                        actionTitle: doubaoActionTitle,
-                        action: doubaoAction
-                    )
-                } else {
-                    StatusRow(
-                        title: "Typeless",
-                        ready: model.readiness.typelessStatus == .running,
-                        detail: typelessDetail,
-                        actionTitle: model.readiness.typelessStatus == .notInstalled
-                            ? L("Download") : nil,
-                        action: model.readiness.typelessStatus == .notInstalled
-                            ? TypelessIntegration.openDownload : nil
-                    )
-                }
+                StatusRow(
+                    title: L("WeType Input Method"),
+                    ready: model.readiness.weTypeInputSourceStatus == .enabled,
+                    detail: weTypeDetail,
+                    actionTitle: weTypeActionTitle,
+                    action: weTypeAction
+                )
             }
         }
         .formStyle(.grouped)
@@ -414,14 +381,6 @@ private struct VoiceSettingsView: View {
         model.readiness.accessibilityGranted
             && model.readiness.hidInputAvailable
             && model.connected
-    }
-
-    private var typelessDetail: String {
-        switch model.readiness.typelessStatus {
-        case .notInstalled: return L("Not Installed")
-        case .notRunning: return L("Not Running")
-        case .running: return L("Running")
-        }
     }
 
     private var remoteConnectionDetail: String {
@@ -442,25 +401,25 @@ private struct VoiceSettingsView: View {
         return SystemReadiness.openBluetoothSettings
     }
 
-    private var doubaoDetail: String {
-        switch model.readiness.doubaoInputSourceStatus {
+    private var weTypeDetail: String {
+        switch model.readiness.weTypeInputSourceStatus {
         case .notInstalled: return L("Not Installed")
         case .disabled: return L("Not Enabled")
         case .enabled: return L("Enabled")
         }
     }
 
-    private var doubaoActionTitle: String? {
-        switch model.readiness.doubaoInputSourceStatus {
+    private var weTypeActionTitle: String? {
+        switch model.readiness.weTypeInputSourceStatus {
         case .notInstalled: return L("Download")
         case .disabled: return L("Open Settings")
         case .enabled: return nil
         }
     }
 
-    private var doubaoAction: (() -> Void)? {
-        switch model.readiness.doubaoInputSourceStatus {
-        case .notInstalled: return SystemReadiness.openDoubaoDownload
+    private var weTypeAction: (() -> Void)? {
+        switch model.readiness.weTypeInputSourceStatus {
+        case .notInstalled: return SystemReadiness.openWeTypeDownload
         case .disabled: return SystemReadiness.openKeyboardSettings
         case .enabled: return nil
         }
